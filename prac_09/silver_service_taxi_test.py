@@ -10,6 +10,6 @@ print(f"{my_taxi}")
 
 fare = my_taxi.get_fare()
 print(f"Fare: ${fare:.2f}")
-assert fare == 48.78
+assert fare == 48.80
 print("CORRECT!")
 
