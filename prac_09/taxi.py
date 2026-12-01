@@ -12,7 +12,6 @@ class Taxi(Car):
     def __init__(self, name, fuel):
         """Initialize a Taxi instance, based on parent class Car."""
         super().__init__(name, fuel)
-        # self.price_per_km = price_per_km
         self.current_fare_distance = 0
 
     def __str__(self):
