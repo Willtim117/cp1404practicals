@@ -15,7 +15,7 @@ class Car:
 
     def __str__(self) -> str:
         """Return string representation of Car"""
-        return f"{self.name}, fuel = {self.fuel:,}, odo={self._odometer}"
+        return f"{self.name}, fuel={self.fuel:,}, odo={self._odometer}"
 
     def __repr__(self) -> str:
         return str(self)
