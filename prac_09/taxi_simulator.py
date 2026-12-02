@@ -46,6 +46,7 @@ def main():
 
             taxi_choice = validate_taxi_choice(taxis)
             current_taxi = taxis[taxi_choice]
+            print(f"{current_taxi.name} chosen. Current Rate: ${current_taxi.price_per_km:.2f}/km")
 
         # Drive
         elif choice == "D":
