@@ -42,8 +42,7 @@ def main():
         # Coose Taxi
         if choice == "C":
             print(f"Taxis available: ")
-            for i, taxi in enumerate(taxis):
-                print(f"{i:>2} - {taxi}")
+            display_taxis(taxis)
 
             taxi_choice = validate_taxi_choice(taxis)
             current_taxi = taxis[taxi_choice]
@@ -68,6 +67,15 @@ def main():
 
     print(f"Total trip cost: ${bill_total:.2f}")
     print("Taxis are now:")
+    display_taxis(taxis)
+
+
+# ========================================================================================================
+# Functions
+# ========================================================================================================
+
+def display_taxis(taxis: list):
+    """Display Taxis available as a formatted list"""
     for i, taxi in enumerate(taxis):
         print(f"{i:>2} - {taxi}")
 
