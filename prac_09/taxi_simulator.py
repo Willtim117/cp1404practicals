@@ -45,7 +45,7 @@ def main():
             for i, taxi in enumerate(taxis):
                 print(f"{i:>2} - {taxi}")
 
-            taxi_choice = int(input("Choose taxi: "))
+            taxi_choice = validate_taxi_choice(taxis)
             current_taxi = taxis[taxi_choice]
 
         # Drive
@@ -70,6 +70,21 @@ def main():
     print("Taxis are now:")
     for i, taxi in enumerate(taxis):
         print(f"{i:>2} - {taxi}")
+
+
+def validate_taxi_choice(taxis: list) -> int:
+    """Prompt for and validate a taxi number."""
+    taxi_choice = -1
+    while taxi_choice < 0 or taxi_choice > len(taxis) - 1:
+        try:
+            taxi_choice = int(input("Choose taxi: "))
+            if taxi_choice < 0 or taxi_choice > len(taxis) - 1:
+                print(f"Invalid taxi number. Must be between 0 and {len(taxis) - 1}.")
+
+        except ValueError:
+            print("Enter a valid integer")
+            taxi_choice = -1
+    return taxi_choice
 
 
 if __name__ == '__main__':
