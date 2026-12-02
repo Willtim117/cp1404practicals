@@ -57,6 +57,8 @@ def main():
                 current_taxi.drive(distance)
                 bill_total += current_taxi.get_fare()
 
+                print(f"Your {current_taxi.name} trip costs ${current_taxi.get_fare():.2f}")
+
         elif choice == "Q":
             pass
 
