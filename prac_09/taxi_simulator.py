@@ -47,6 +47,7 @@ def main():
             taxi_choice = validate_taxi_choice(taxis)
             current_taxi = taxis[taxi_choice]
             print(f"{current_taxi.name} chosen. Current Rate: ${current_taxi.price_per_km:.2f}/km")
+            print(f"Bill to date: ${bill_total:.2f}")
 
         # Drive
         elif choice == "D":
@@ -54,19 +55,18 @@ def main():
                 print("You need to choose a taxi before you can drive")
             else:
                 distance = float(input("Drive how far? "))
+                current_taxi.start_fare()
                 current_taxi.drive(distance)
                 bill_total += current_taxi.get_fare()
 
                 print(f"Your {current_taxi.name} trip costs ${current_taxi.get_fare():.2f}")
-
+                print(f"Bill to date: ${bill_total:.2f}")
         elif choice == "Q":
             pass
 
         # Invalid Choice Handling
         else:
             print("Invalid menu choice. Please enter C, D, Q")
-
-        print(f"Bill to date: ${bill_total:.2f}")
 
     print(f"Total trip cost: ${bill_total:.2f}")
     print("Taxis are now:")
